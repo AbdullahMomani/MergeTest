@@ -1,0 +1,16 @@
+{
+  "name": "mergepilot-test-repo",
+  "version": "1.0.0",
+  "description": "Test repository for MergePilot GitHub App",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
