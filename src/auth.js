@@ -1,6 +1,7 @@
 /**
  * Authentication module
- * Base version on main branch
+ * VERSION: feature/add-login branch
+ * This version adds login with validation and JWT
  */
 
 class Auth {
@@ -8,9 +9,19 @@ class Auth {
     this.users = [];
   }
 
-  login(username, password) {
-    // Basic login implementation
-    return { success: true, user: username };
+  async login(username, password) {
+    // Enhanced login with validation
+    if (!username || !password) {
+      throw new Error('Username and password are required');
+    }
+    
+    // Validate credentials
+    const user = this.users.find(u => u.username === username);
+    if (!user || user.password !== password) {
+      return { success: false, error: 'Invalid credentials' };
+    }
+    
+    return { success: true, user: username, token: 'jwt-token-here' };
   }
 
   logout() {
