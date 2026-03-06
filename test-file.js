@@ -1,6 +1,16 @@
 // Test file for conflict testing
+const logger = require('./logger');
+
 function greet(name) {
-    return `Hello, ${name}!`;
+    // Add logging
+    logger.info(`Greeting user: ${name}`);
+    const message = `Hello, ${name}!`;
+    logger.debug(`Greeting message: ${message}`);
+    return message;
 }
 
-module.exports = { greet };
+function logActivity(activity) {
+    logger.info(`Activity: ${activity}`);
+}
+
+module.exports = { greet, logActivity };
