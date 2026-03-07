@@ -1,65 +1,34 @@
-const logger = require('./logger');
-
-// Authentication service
-class AuthService {
-  constructor() {
-    this.sessions = [];
-    logger.info('AuthService initialized');
+this.db = new DatabaseService();
   }
 
-  async login(email, password) {
-    try {
-      logger.info('Login attempt', { email });
-      if (!email || !password) {
-        logger.error('Login failed: missing credentials');
-        throw new Error('Email and password are required');
-      }
-      const token = this.generateToken();
-      this.sessions.push({ token, email, createdAt: new Date() });
-      logger.info('Login successful', { email, token: token.substring(0, 10) + '...' });
-      return { token, user: { email } };
-    } catch (error) {
-      throw new Error(`Login failed: ${error.message}`);
+  async initialize() {
+    await this.db.connect();
+    
+    // Check database for user
+    const dbResult = await this.db.query(`SELECT * FROM users WHERE email = '${email}'`);
+    if (dbResult.rows.length === 0) {
+      throw new Error('User not found');
     }
+    
+    const token = this.generateToken();
+    this.sessions.push({ token, email, createdAt: new Date() });
+    // Save session to database
+    await this.db.query(`INSERT INTO sessions (token, email) VALUES ('${token}', '${email}')`);
+    return { token, user: { email } };
   }
 
   async logout(token) {
-    try {
-      logger.info('Logout request', { token: token ? token.substring(0, 10) + '...' : 'null' });
-      if (!token) {
-        throw new Error('Token is required');
-      }
-      const beforeCount = this.sessions.length;
-      this.sessions = this.sessions.filter(s => s.token !== token);
-      const afterCount = this.sessions.length;
-      if (beforeCount > afterCount) {
-        logger.debug('Logout successful');
-      } else {
-        logger.warn('Token not found for logout');
-      }
-      return { success: true };
-    } catch (error) {
-      throw new Error(`Logout failed: ${error.message}`);
-    }
+    this.sessions = this.sessions.filter(s => s.token !== token);
+    // Delete from database
+    await this.db.query(`DELETE FROM sessions WHERE token = '${token}'`);
+    return { success: true };
   }
 
   async isAuthenticated(token) {
-    try {
-      logger.debug('Checking authentication', { token: token ? token.substring(0, 10) + '...' : 'null' });
-      if (!token) {
-        return false;
-      }
-      const authenticated = this.sessions.some(s => s.token === token);
-      logger.debug('Authentication check result', { authenticated });
-      return authenticated;
-    } catch (error) {
-      return false;
+    // Check database first
+    const dbResult = await this.db.query(`SELECT * FROM sessions WHERE token = '${token}'`);
+    if (dbResult.rows.length > 0) {
+      return true;
     }
-  }
-
-  generateToken() {
-    return 'token-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-  }
-}
-
-module.exports = AuthService;
+    // Fallback to in-memory
+    return this.sessions.some(s => s.token === token);
