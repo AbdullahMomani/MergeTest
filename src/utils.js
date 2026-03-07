@@ -1,4 +1,6 @@
 // Utility functions
+const logger = require('./logger');
+
 function formatDate(date) {
   if (!date) {
     throw new Error('Date is required');
@@ -6,15 +8,21 @@ function formatDate(date) {
   if (!(date instanceof Date)) {
     throw new Error('Date must be a Date object');
   }
-  return date.toISOString();
+  logger.debug('Formatting date', { date });
+  const formatted = date.toISOString();
+  logger.debug('Date formatted', { formatted });
+  return formatted;
 }
 
 function validateEmail(email) {
+  logger.debug('Validating email', { email });
   if (!email) {
     return false;
   }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  const isValid = emailRegex.test(email);
+  logger.debug('Email validation result', { email, isValid });
+  return isValid;
 }
 
 function validatePassword(password) {
@@ -34,14 +42,24 @@ function validatePassword(password) {
 }
 
 function sanitizeInput(input) {
+  logger.debug('Sanitizing input', { input });
   if (input === null || input === undefined) {
     return '';
   }
-  return String(input).trim().replace(/[<>]/g, '');
+  const sanitized = String(input).trim().replace(/[<>]/g, '');
+  logger.debug('Input sanitized', { sanitized });
+  return sanitized;
 }
 
 function generateId() {
-  return Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9);
+  logger.debug('Generating ID');
+  const id = Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9);
+  logger.debug('ID generated', { id });
+  return id;
 }
 
-module.exports = { formatDate, validateEmail, validatePassword, sanitizeInput, generateId };
+function logActivity(activity, data) {
+  logger.info('Activity logged', { activity, ...data });
+}
+
+module.exports = { formatDate, validateEmail, validatePassword, sanitizeInput, generateId, logActivity };
