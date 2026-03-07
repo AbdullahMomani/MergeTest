@@ -1,4 +1,6 @@
 // Test file for conflict testing
+const logger = require('./logger');
+
 function greet(name) {
     // Add validation
     if (!name || name.trim() === '') {
@@ -7,7 +9,11 @@ function greet(name) {
     if (name.length > 50) {
         throw new Error('Name is too long');
     }
-    return `Hello, ${name}!`;
+    // Add logging
+    logger.info(`Greeting user: ${name}`);
+    const message = `Hello, ${name}!`;
+    logger.debug(`Greeting message: ${message}`);
+    return message;
 }
 
 function validateEmail(email) {
@@ -15,4 +21,8 @@ function validateEmail(email) {
     return emailRegex.test(email);
 }
 
-module.exports = { greet, validateEmail };
+function logActivity(activity) {
+    logger.info(`Activity: ${activity}`);
+}
+
+module.exports = { greet, validateEmail, logActivity };
