@@ -7,4 +7,12 @@ function validateEmail(email) {
   return email.includes('@');
 }
 
-module.exports = { formatDate, validateEmail };
+function sanitizeInput(input) {
+  return String(input).trim();
+}
+
+function generateId() {
+  return Date.now().toString();
+}
+
+module.exports = { formatDate, validateEmail, sanitizeInput, generateId };

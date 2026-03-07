@@ -21,6 +21,19 @@ class UserService {
   async getAllUsers() {
     return this.users;
   }
+
+  async updateUser(id, updates) {
+    const user = this.users.find(u => u.id === id);
+    if (user) {
+      Object.assign(user, updates);
+    }
+    return user;
+  }
+
+  async deleteUser(id) {
+    this.users = this.users.filter(u => u.id !== id);
+    return { success: true };
+  }
 }
 
 module.exports = UserService;
