@@ -20,6 +20,9 @@ class UserService {
 
   async getUserById(id) {
     try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
       const user = this.users.find(u => u.id === id);
       if (!user) {
         throw new Error(`User with ID ${id} not found`);
@@ -35,6 +38,38 @@ class UserService {
       return this.users;
     } catch (error) {
       throw new Error(`Failed to get users: ${error.message}`);
+    }
+  }
+
+  async updateUser(id, updates) {
+    try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
+      const user = this.users.find(u => u.id === id);
+      if (!user) {
+        throw new Error(`User with ID ${id} not found`);
+      }
+      Object.assign(user, updates);
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to update user: ${error.message}`);
+    }
+  }
+
+  async deleteUser(id) {
+    try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
+      const userExists = this.users.some(u => u.id === id);
+      if (!userExists) {
+        throw new Error(`User with ID ${id} not found`);
+      }
+      this.users = this.users.filter(u => u.id !== id);
+      return { success: true };
+    } catch (error) {
+      throw new Error(`Failed to delete user: ${error.message}`);
     }
   }
 }

@@ -18,6 +18,22 @@ router.get('/users', async (req, res) => {
   }
 });
 
+router.post('/users', async (req, res) => {
+  try {
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.get('/auth/status', (req, res) => {
+  try {
+    res.json({ authenticated: false });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Error handling middleware
 router.use((error, req, res, next) => {
   res.status(500).json({ error: error.message });

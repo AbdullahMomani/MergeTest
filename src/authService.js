@@ -19,6 +19,9 @@ class AuthService {
 
   async logout(token) {
     try {
+      if (!token) {
+        throw new Error('Token is required');
+      }
       this.sessions = this.sessions.filter(s => s.token !== token);
       return { success: true };
     } catch (error) {
@@ -26,8 +29,19 @@ class AuthService {
     }
   }
 
+  async isAuthenticated(token) {
+    try {
+      if (!token) {
+        return false;
+      }
+      return this.sessions.some(s => s.token === token);
+    } catch (error) {
+      return false;
+    }
+  }
+
   generateToken() {
-    return 'token-' + Date.now();
+    return 'token-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
   }
 }
 
