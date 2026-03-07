@@ -1,0 +1,26 @@
+// API routes
+const express = require('express');
+const router = express.Router();
+
+router.get('/health', (req, res) => {
+  try {
+    res.json({ status: 'ok' });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.get('/users', async (req, res) => {
+  try {
+    res.json({ users: [] });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Error handling middleware
+router.use((error, req, res, next) => {
+  res.status(500).json({ error: error.message });
+});
+
+module.exports = router;
