@@ -39,4 +39,12 @@ router.use((error, req, res, next) => {
   res.status(500).json({ error: error.message });
 });
 
+router.post('/users', (req, res) => {
+  res.json({ success: true });
+});
+
+router.get('/auth/status', (req, res) => {
+  res.json({ authenticated: false });
+});
+
 module.exports = router;
