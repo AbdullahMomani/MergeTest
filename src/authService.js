@@ -5,16 +5,29 @@ class AuthService {
   }
 
   async login(email, password) {
-    // Basic login logic
-    if (!email || !password) {
-      throw new Error('Email and password are required');
+    try {
+      if (!email || !password) {
+        throw new Error('Email and password are required');
+      }
+      const token = this.generateToken();
+      this.sessions.push({ token, email, createdAt: new Date() });
+      return { token, user: { email } };
+    } catch (error) {
+      throw new Error(`Login failed: ${error.message}`);
     }
-    return { token: 'mock-token', user: { email } };
   }
 
   async logout(token) {
-    this.sessions = this.sessions.filter(s => s.token !== token);
-    return { success: true };
+    try {
+      this.sessions = this.sessions.filter(s => s.token !== token);
+      return { success: true };
+    } catch (error) {
+      throw new Error(`Logout failed: ${error.message}`);
+    }
+  }
+
+  generateToken() {
+    return 'token-' + Date.now();
   }
 }
 

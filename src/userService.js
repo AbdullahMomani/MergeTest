@@ -5,21 +5,37 @@ class UserService {
   }
 
   async createUser(userData) {
-    const user = {
-      id: Date.now(),
-      ...userData,
-      createdAt: new Date()
-    };
-    this.users.push(user);
-    return user;
+    try {
+      const user = {
+        id: Date.now(),
+        ...userData,
+        createdAt: new Date()
+      };
+      this.users.push(user);
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to create user: ${error.message}`);
+    }
   }
 
   async getUserById(id) {
-    return this.users.find(u => u.id === id);
+    try {
+      const user = this.users.find(u => u.id === id);
+      if (!user) {
+        throw new Error(`User with ID ${id} not found`);
+      }
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to get user: ${error.message}`);
+    }
   }
 
   async getAllUsers() {
-    return this.users;
+    try {
+      return this.users;
+    } catch (error) {
+      throw new Error(`Failed to get users: ${error.message}`);
+    }
   }
 }
 
