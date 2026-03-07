@@ -1,19 +1,23 @@
 // Logger utility
 class Logger {
   info(message, data) {
-    console.log(`[INFO] ${message}`, data || '');
+    const timestamp = new Date().toISOString();
+    console.log(`[${timestamp}] [INFO] ${message}`, data || '');
   }
 
   debug(message, data) {
-    console.log(`[DEBUG] ${message}`, data || '');
+    const timestamp = new Date().toISOString();
+    console.log(`[${timestamp}] [DEBUG] ${message}`, data || '');
   }
 
   warn(message, data) {
-    console.warn(`[WARN] ${message}`, data || '');
+    const timestamp = new Date().toISOString();
+    console.warn(`[${timestamp}] [WARN] ${message}`, data || '');
   }
 
   error(message, data) {
-    console.error(`[ERROR] ${message}`, data || '');
+    const timestamp = new Date().toISOString();
+    console.error(`[${timestamp}] [ERROR] ${message}`, data || '');
   }
 }
 
