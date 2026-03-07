@@ -4,23 +4,44 @@ const logger = require('./logger');
 const router = express.Router();
 
 router.get('/health', (req, res) => {
-  logger.info('Health check requested');
-  res.json({ status: 'ok' });
+  try {
+    logger.info('Health check requested');
+    res.json({ status: 'ok' });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
-router.get('/users', (req, res) => {
-  logger.info('Users list requested');
-  res.json({ users: [] });
+router.get('/users', async (req, res) => {
+  try {
+    logger.info('Users list requested');
+    res.json({ users: [] });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
-router.post('/users', (req, res) => {
-  logger.info('User creation requested', { body: req.body });
-  res.json({ success: true });
+router.post('/users', async (req, res) => {
+  try {
+    logger.info('User creation requested', { body: req.body });
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
 router.get('/auth/status', (req, res) => {
-  logger.info('Auth status requested');
-  res.json({ authenticated: false });
+  try {
+    logger.info('Auth status requested');
+    res.json({ authenticated: false });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Error handling middleware
+router.use((error, req, res, next) => {
+  res.status(500).json({ error: error.message });
 });
 
 module.exports = router;

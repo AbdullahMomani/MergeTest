@@ -1,64 +1,72 @@
-// User service for managing users
-const logger = require('./logger');
-
 class UserService {
   constructor() {
     this.users = [];
-    logger.info('UserService initialized');
   }
 
   async createUser(userData) {
-    logger.info('Creating new user', { email: userData.email, name: userData.name });
-    const user = {
-      id: Date.now(),
-      ...userData,
-      createdAt: new Date()
-    };
-    this.users.push(user);
-    logger.debug('User created successfully', { userId: user.id, email: user.email });
-    return user;
+    try {
+      const user = {
+        id: Date.now(),
+        ...userData,
+        createdAt: new Date()
+      };
+      this.users.push(user);
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to create user: ${error.message}`);
+    }
   }
 
   async getUserById(id) {
-    logger.debug('Fetching user by ID', { id });
-    const user = this.users.find(u => u.id === id);
-    if (!user) {
-      logger.warn('User not found', { id });
-    } else {
-      logger.debug('User found', { id, email: user.email });
+    try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
+      const user = this.users.find(u => u.id === id);
+      if (!user) {
+        throw new Error(`User with ID ${id} not found`);
+      }
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to get user: ${error.message}`);
     }
-    return user;
   }
 
   async getAllUsers() {
-    logger.info('Fetching all users', { count: this.users.length });
-    return this.users;
+    try {
+      return this.users;
+    } catch (error) {
+      throw new Error(`Failed to get users: ${error.message}`);
+    }
   }
 
   async updateUser(id, updates) {
-    logger.info('Updating user', { id, updates });
-    const user = this.users.find(u => u.id === id);
-    if (user) {
+    try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
+      const user = this.users.find(u => u.id === id);
+      if (!user) {
+        throw new Error(`User with ID ${id} not found`);
+      }
       Object.assign(user, updates);
-      logger.debug('User updated successfully', { id });
-    } else {
-      logger.warn('User not found for update', { id });
+      return user;
+    } catch (error) {
+      throw new Error(`Failed to update user: ${error.message}`);
     }
-    return user;
   }
 
   async deleteUser(id) {
-    logger.info('Deleting user', { id });
-    const beforeCount = this.users.length;
-    this.users = this.users.filter(u => u.id !== id);
-    const afterCount = this.users.length;
-    if (beforeCount > afterCount) {
-      logger.debug('User deleted successfully', { id });
-    } else {
-      logger.warn('User not found for deletion', { id });
+    try {
+      if (!id) {
+        throw new Error('User ID is required');
+      }
+      const userExists = this.users.some(u => u.id === id);
+      if (!userExists) {
+        throw new Error(`User with ID ${id} not found`);
+      }
+      this.users = this.users.filter(u => u.id !== id);
+      return { success: true };
+    } catch (error) {
+      throw new Error(`Failed to delete user: ${error.message}`);
     }
-    return { success: true };
-  }
-}
-
-module.exports = UserService;
