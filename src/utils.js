@@ -30,4 +30,12 @@ function logActivity(activity, data) {
   logger.info('Activity logged', { activity, ...data });
 }
 
-module.exports = { formatDate, validateEmail, validatePassword, logActivity };
+function sanitizeInput(input) {
+  return String(input).trim();
+}
+
+function generateId() {
+  return Date.now().toString();
+}
+
+module.exports = { formatDate, validateEmail, validatePassword, logActivity, sanitizeInput, generateId };

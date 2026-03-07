@@ -5,5 +5,9 @@ module.exports = {
   database: {
     host: 'localhost',
     port: 5432
+  },
+  api: {
+    version: 'v1',
+    timeout: 5000
   }
 };
