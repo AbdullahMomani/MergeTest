@@ -21,10 +21,6 @@
     if (typeof id !== 'number' && typeof id !== 'string') {
       throw new Error('Invalid user ID type');
     }
-    return this.users.find(u => u.id === id);
-  }
-
-  async getAllUsers() {
     if (!id) {
       throw new Error('User ID is required');
     }

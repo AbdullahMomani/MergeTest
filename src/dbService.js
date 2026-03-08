@@ -1,9 +1,4 @@
-const logger = require('./logger');
-
-class DatabaseService {
-  constructor() {
-    this.connection = null;
-    logger.info('DatabaseService initialized');
+logger.info('DatabaseService initialized');
   }
 
   async connect() {
@@ -14,9 +9,4 @@ class DatabaseService {
     const result = { rows: [] };
     logger.debug('Query executed', { rowCount: result.rows.length });
     return result;
-  }
-
-  async disconnect() {
-    logger.info('Disconnecting from database');
-    this.connection = null;
     logger.info('Database disconnected');
