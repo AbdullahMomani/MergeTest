@@ -1,0 +1,41 @@
+// Comprehensive validation
+    if (!userData.email) {
+      throw new Error('Email is required');
+    }
+    if (!userData.name) {
+      throw new Error('Name is required');
+    }
+    if (!userData.email.includes('@')) {
+      throw new Error('Invalid email format');
+    }
+    if (userData.name.length < 2) {
+      throw new Error('Name must be at least 2 characters');
+    }
+    if (userData.email.length > 100) {
+      throw new Error('Email is too long');
+    }
+    
+    if (!id) {
+      throw new Error('User ID is required');
+    }
+    if (typeof id !== 'number' && typeof id !== 'string') {
+      throw new Error('Invalid user ID type');
+    }
+    if (!id) {
+      throw new Error('User ID is required');
+    }
+    if (!updates || typeof updates !== 'object') {
+      throw new Error('Updates must be an object');
+    }
+    const user = this.users.find(u => u.id === id);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    if (updates.email && !updates.email.includes('@')) {
+      throw new Error('Invalid email format');
+    }
+    Object.assign(user, updates);
+    if (!id) {
+      throw new Error('User ID is required');
+    }
+    this.users = this.users.filter(u => u.id !== id);
