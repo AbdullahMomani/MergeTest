@@ -1,4 +1,3 @@
-// User service for managing users
 class UserService {
   constructor() {
     this.users = [];
@@ -29,10 +28,6 @@ class UserService {
       validated: true
     };
     this.users.push(user);
-    return user;
-  }
-
-  async getUserById(id) {
     if (!id) {
       throw new Error('User ID is required');
     }
@@ -43,10 +38,6 @@ class UserService {
   }
 
   async getAllUsers() {
-    return this.users;
-  }
-
-  async updateUser(id, updates) {
     if (!id) {
       throw new Error('User ID is required');
     }
@@ -61,10 +52,6 @@ class UserService {
       throw new Error('Invalid email format');
     }
     Object.assign(user, updates);
-    return user;
-  }
-
-  async deleteUser(id) {
     if (!id) {
       throw new Error('User ID is required');
     }
@@ -75,6 +62,3 @@ class UserService {
   async validateUser(user) {
     return user && user.email && user.name && user.email.includes('@');
   }
-}
-
-module.exports = UserService;

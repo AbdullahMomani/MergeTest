@@ -1,6 +1,4 @@
-// Test file for conflict testing
-function greet(name) {
-    // Add validation
+// Add validation
     if (!name || name.trim() === '') {
         throw new Error('Name is required');
     }

@@ -1,4 +1,3 @@
-// Authentication service
 class AuthService {
   constructor() {
     this.sessions = [];
@@ -29,18 +28,10 @@ class AuthService {
     
     const token = this.generateToken();
     this.sessions.push({ token, email, createdAt: new Date() });
-    return { token, user: { email } };
-  }
-
-  async logout(token) {
     if (!token) {
       throw new Error('Token is required');
     }
     this.sessions = this.sessions.filter(s => s.token !== token);
-    return { success: true };
-  }
-
-  async isAuthenticated(token) {
     if (!token) {
       return false;
     }
@@ -50,11 +41,3 @@ class AuthService {
   async validateCredentials(email, password) {
     // Mock validation
     return true;
-  }
-
-  generateToken() {
-    return 'token-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-  }
-}
-
-module.exports = AuthService;

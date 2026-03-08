@@ -1,4 +1,3 @@
-// Utility functions
 function formatDate(date) {
   if (!date) {
     throw new Error('Date is required');
