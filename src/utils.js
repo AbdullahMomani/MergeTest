@@ -20,7 +20,7 @@ function validateEmail(email) {
   }
   logger.debug('Validating email', { email });
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const isValid = emailRegex.test(email);
+  const isValid = emailRegex.test(email) && email.includes('@');
   logger.debug('Email validation result', { email, isValid });
   return isValid;
 }
