@@ -1,57 +1,29 @@
-// Authentication service
-const CacheService = require('./cacheService');
-
-class AuthService {
-  constructor() {
-    this.sessions = [];
-    this.cache = new CacheService();
-  }
-
-  async login(email, password) {
+// Enhanced validation
     if (!email || !password) {
       throw new Error('Email and password are required');
     }
-    
-    // Check cache for recent login attempts
-    const cacheKey = `login:${email}`;
-    const cached = this.cache.get(cacheKey);
-    if (cached) {
-      return cached;
+    if (!email.includes('@')) {
+      throw new Error('Invalid email format');
+    }
+    if (password.length < 8) {
+      throw new Error('Password must be at least 8 characters');
+    }
+    if (!/[A-Z]/.test(password)) {
+      throw new Error('Password must contain at least one uppercase letter');
+    }
+    if (!/[0-9]/.test(password)) {
+      throw new Error('Password must contain at least one number');
     }
     
-    const token = this.generateToken();
-    this.sessions.push({ token, email, createdAt: new Date() });
-    const result = { token, user: { email } };
-    
-    // Cache login result for 1 minute
-    this.cache.set(cacheKey, result, 60000);
-    return result;
-  }
-
-  async logout(token) {
+    const isValid = await this.validateCredentials(email, password);
+    if (!isValid) {
+      throw new Error('Invalid credentials');
+    if (!token) {
+      throw new Error('Token is required');
+    }
     this.sessions = this.sessions.filter(s => s.token !== token);
-    // Clear cache
-    this.cache.clear();
-    return { success: true };
-  }
-
-  async isAuthenticated(token) {
-    // Check cache first
-    const cacheKey = `auth:${token}`;
-    const cached = this.cache.get(cacheKey);
-    if (cached !== null) {
-      return cached;
+    if (!token) {
+      return false;
     }
-    
-    const authenticated = this.sessions.some(s => s.token === token);
-    // Cache for 5 minutes
-    this.cache.set(cacheKey, authenticated, 300000);
-    return authenticated;
+    return this.sessions.some(s => s.token === token);
   }
-
-  generateToken() {
-    return 'token-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-  }
-}
-
-module.exports = AuthService;

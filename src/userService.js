@@ -1,68 +1,41 @@
-// User service for managing users
-const CacheService = require('./cacheService');
-
-class UserService {
-  constructor() {
-    this.users = [];
-    this.cache = new CacheService();
-  }
-
-  async createUser(userData) {
-    const user = {
-      id: Date.now(),
-      ...userData,
-      createdAt: new Date()
-    };
-    this.users.push(user);
-    // Invalidate cache
-    this.cache.clear();
-    return user;
-  }
-
-  async getUserById(id) {
-    // Check cache first
-    const cached = this.cache.get(`user:${id}`);
-    if (cached) {
-      return cached;
+// Comprehensive validation
+    if (!userData.email) {
+      throw new Error('Email is required');
+    }
+    if (!userData.name) {
+      throw new Error('Name is required');
+    }
+    if (!userData.email.includes('@')) {
+      throw new Error('Invalid email format');
+    }
+    if (userData.name.length < 2) {
+      throw new Error('Name must be at least 2 characters');
+    }
+    if (userData.email.length > 100) {
+      throw new Error('Email is too long');
     }
     
+    if (!id) {
+      throw new Error('User ID is required');
+    }
+    if (typeof id !== 'number' && typeof id !== 'string') {
+      throw new Error('Invalid user ID type');
+    }
+    if (!id) {
+      throw new Error('User ID is required');
+    }
+    if (!updates || typeof updates !== 'object') {
+      throw new Error('Updates must be an object');
+    }
     const user = this.users.find(u => u.id === id);
-    if (user) {
-      // Cache for 5 minutes
-      this.cache.set(`user:${id}`, user, 300000);
+    if (!user) {
+      throw new Error('User not found');
     }
-    return user;
-  }
-
-  async getAllUsers() {
-    // Check cache first
-    const cached = this.cache.get('users:all');
-    if (cached) {
-      return cached;
+    if (updates.email && !updates.email.includes('@')) {
+      throw new Error('Invalid email format');
     }
-    
-    const users = this.users;
-    // Cache for 1 minute
-    this.cache.set('users:all', users, 60000);
-    return users;
-  }
-
-  async updateUser(id, updates) {
-    const user = this.users.find(u => u.id === id);
-    if (user) {
-      Object.assign(user, updates);
-      // Invalidate cache
-      this.cache.clear();
+    Object.assign(user, updates);
+    if (!id) {
+      throw new Error('User ID is required');
     }
-    return user;
-  }
-
-  async deleteUser(id) {
     this.users = this.users.filter(u => u.id !== id);
-    // Invalidate cache
-    this.cache.clear();
-    return { success: true };
-  }
-}
-
-module.exports = UserService;
