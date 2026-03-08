@@ -5,10 +5,6 @@ function formatDate(date) {
   if (!(date instanceof Date)) {
     throw new Error('Date must be a Date object');
   }
-  return date.toISOString();
-}
-
-function validateEmail(email) {
   if (!email) {
     return false;
   }

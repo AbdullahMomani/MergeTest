@@ -1,10 +1,4 @@
-class UserService {
-  constructor() {
-    this.users = [];
-  }
-
-  async createUser(userData) {
-    // Comprehensive validation
+// Comprehensive validation
     if (!userData.email) {
       throw new Error('Email is required');
     }

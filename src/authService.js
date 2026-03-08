@@ -1,10 +1,4 @@
-class AuthService {
-  constructor() {
-    this.sessions = [];
-  }
-
-  async login(email, password) {
-    // Enhanced validation
+// Enhanced validation
     if (!email || !password) {
       throw new Error('Email and password are required');
     }
