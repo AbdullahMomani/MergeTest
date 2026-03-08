@@ -15,13 +15,6 @@
       throw new Error('Email is too long');
     }
     
-    const user = {
-      id: Date.now(),
-      ...userData,
-      createdAt: new Date(),
-      validated: true
-    };
-    this.users.push(user);
     if (!id) {
       throw new Error('User ID is required');
     }
@@ -50,9 +43,3 @@
       throw new Error('User ID is required');
     }
     this.users = this.users.filter(u => u.id !== id);
-    return { success: true };
-  }
-
-  async validateUser(user) {
-    return user && user.email && user.name && user.email.includes('@');
-  }

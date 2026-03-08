@@ -1,6 +1,4 @@
-// Express middleware
-function requestLogger(req, res, next) {
-  try {
+try {
     console.log(`${req.method} ${req.path}`);
     next();
   } catch (error) {

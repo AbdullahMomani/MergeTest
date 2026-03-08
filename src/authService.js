@@ -18,10 +18,6 @@
     const isValid = await this.validateCredentials(email, password);
     if (!isValid) {
       throw new Error('Invalid credentials');
-    }
-    
-    const token = this.generateToken();
-    this.sessions.push({ token, email, createdAt: new Date() });
     if (!token) {
       throw new Error('Token is required');
     }
@@ -31,7 +27,3 @@
     }
     return this.sessions.some(s => s.token === token);
   }
-
-  async validateCredentials(email, password) {
-    // Mock validation
-    return true;
